@@ -158,6 +158,27 @@ details[open] summary:after{content:"Hide answer";font-size:16px}
 #scoreTools small{display:block;letter-spacing:0}
 #rules p{font-size:16px}
 @media(max-width:360px){#scoreTools button{font-size:13px;padding:4px 8px}}
+#options{display:flex;justify-content:center;gap:10px;margin-top:max(16px,3.3vh)}
+#options button{margin:0;height:clamp(42px,5.5vh,56px);padding:0 16px;font:800 clamp(15px,2.25vh,22px) Nunito;border-color:#bed4ff99}
+#boost{position:absolute;top:calc(4vh + 100px);left:50%;translate:-50%;background:#10285aef;color:#92fff4;padding:6px 14px;border-radius:22px;pointer-events:none;white-space:nowrap}
+#lesson{white-space:pre-line}
+#lodge{width:min(94vw,465px);padding:20px 14px}
+#lodge h2{font-size:clamp(22px,6vw,30px)}
+#lodge nav{display:flex;justify-content:center;gap:4px;margin:14px auto}
+#lodge button{font:800 16px Nunito;padding:0 12px;height:44px}
+#lodge [aria-pressed=true]{background:#08554f;border-color:#80efd9}
+#shelf{max-height:54dvh;overflow:auto;font-size:16px}
+#shelf p{margin:0 0 10px}
+#shelf svg{width:74px;height:54px}
+#shelf button,#shelf article,#shelf label{display:flex;width:100%;height:auto;margin:6px auto;min-height:48px;background-color:#111a48aa;border-radius:15px;text-align:left;align-items:center;justify-content:flex-start;gap:6px}
+#shelf article,#shelf label{padding:12px}
+#shelf article{display:block}
+#shelf article small{display:block;margin-bottom:6px}
+#shelf input{min-width:22px;height:22px;accent-color:#148775}
+#shelf button small{margin-left:auto;letter-spacing:0}
+#lodge #leave{margin:12px auto 0;background:#ffdc66;color:#341841;width:60%}
+@media(max-height:480px){#options button{height:34px}#boost{top:28%;font-size:13px}}
+@media(max-width:360px){#lodge button{font-size:14px;padding:0 6px}#shelf svg{width:58px}}
 </style>
 </head>
 <body>
@@ -214,8 +235,8 @@ details[open] summary:after{content:"Hide answer";font-size:16px}
  <path d="M11 131H165Q202 131 200 108Q198 97 190 104" stroke="url(#gold)" stroke-width="7" fill="none"/>
  <use href="#gift" x="12" y="31" width="63" height="66" color="#06c7a2" transform="rotate(-14 43 64)"/>
  <use href="#gift" x="42" y="27" width="54" height="57" color="#9860ff" transform="rotate(12 69 55)"/>
- <path d="M78 97Q84 47 121 55Q153 54 161 99" fill="url(#red)"/>
- <path d="M75 52Q65 16 93 7Q126-3 143 33L91 46Q84 34 75 52" fill="url(#red)"/>
+ <path d="M78 97Q84 47 121 55Q153 54 161 99" fill="var(--suit,url(#red))"/>
+ <path d="M75 52Q65 16 93 7Q126-3 143 33L91 46Q84 34 75 52" fill="var(--suit,url(#red))"/>
  <circle cx="74" cy="51" r="11" fill="#fff"/>
  <path d="M90 35Q74 55 90 66Q87 80 104 82Q121 99 138 79Q158 74 151 55L142 32" fill="#fff"/>
  <rect x="94" y="29" width="51" height="37" rx="17" fill="#ffba86"/>
@@ -224,17 +245,18 @@ details[open] summary:after{content:"Hide answer";font-size:16px}
  <path d="M121 52Q115 48 101 61Q110 67 121 58Q131 67 141 61Q128 48 121 52" fill="white"/>
  <ellipse cx="121" cy="52" rx="7" ry="5" fill="#ff8061"/>
  <path d="M91 35Q113 24 144 32" stroke="#fff" stroke-width="14" fill="none"/>
- <path d="M16 65Q49 64 69 84H157Q168 65 182 73L167 105Q160 121 136 121H52Q29 120 26 93Z" fill="url(#red)" stroke="#9d1432" stroke-width="3"/>
+ <path d="M16 65Q49 64 69 84H157Q168 65 182 73L167 105Q160 121 136 121H52Q29 120 26 93Z" fill="var(--suit,url(#red))" stroke="#9d1432" stroke-width="3"/>
  <path d="M9 73Q7 55 39 67Q53 71 69 84H157Q173 62 187 75Q192 82 184 86" stroke="url(#gold)" fill="none" stroke-width="8"/>
  <path d="M42 111Q49 116 65 116H138Q155 116 162 106" fill="none" stroke="#ff9145" stroke-width="3"/>
  <path d="M101 88L105 97L116 98L108 105L110 114L101 109L92 114L94 105L86 98L97 97Z" fill="url(#gold)"/>
  <path d="M80 82L85 75M146 81L151 75" stroke="white" stroke-width="14"/>
- <path d="M78 83L74 88M154 81L158 86" stroke="#148775" stroke-width="16"/>
+ <path d="M78 83L74 88M154 81L158 86" stroke="var(--glove,#148775)" stroke-width="16"/>
  </g>
 </symbol>
 <symbol id="spark" viewBox="0 0 40 50"><path fill="currentColor" d="M20 0Q22 23 40 25Q22 27 20 50Q18 27 0 25Q18 23 20 0"/></symbol>
 <symbol id="cup" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 5H2Q2 12 8 12M18 5H22Q22 12 16 12"/><path fill="currentColor" d="M5 2H19Q19 14 13 15V19H17V22H7V19H11V15Q5 14 5 2"/></symbol>
 </defs></svg>
+
 
 
 <canvas id="sky"></canvas>
@@ -247,6 +269,7 @@ details[open] summary:after{content:"Hide answer";font-size:16px}
 <button class="pill" id="best" aria-label="Open leaderboard"><svg><use href="#cup"/></svg>Best <b>0</b></button>
 <div class="pill" id="score" hidden><svg class="pink"><use href="#gift"/></svg><b>0</b></div>
 <div class="pill" id="timer" hidden>0:45</div>
+<button id="shop" aria-label="Santa’s workshop" title="Santa’s workshop">🎅</button>
 <button id="audio" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z" fill="white"/><path id="waves" stroke="white" fill="none" stroke-linecap="round" stroke-width="2" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/></svg></button>
 <button id="help" aria-label="How to play">?</button>
 <button id="pause" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path stroke="white" stroke-width="5" d="M8 4V20M16 4V20"/></svg></button>
@@ -259,7 +282,7 @@ details[open] summary:after{content:"Hide answer";font-size:16px}
 </h1>
 <p>Catch gifts. Dodge bombs!</p>
 <button class="play" id="start"><svg viewBox="0 0 20 20"><path fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" d="M5 3L16 10L5 17Z"/></svg>Play</button>
-<button id="journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22ZM9 2V19M15 5V22"/></svg>Adventure map</button>
+<div id="options"><button id="journey">Adventure map</button><button id="duel">2 players</button></div>
 </section>
 <section id="map" hidden aria-label="Adventure map">
 <div class="worldNav"><button id="prev" aria-label="Previous world">‹</button><div><small id="world"></small><h2 id="place"></h2></div><button id="forward" aria-label="Next world">›</button></div>
@@ -269,6 +292,7 @@ details[open] summary:after{content:"Hide answer";font-size:16px}
 <div class="mapActions"><button id="exit">Home</button><button id="myTree">My tree</button></div>
 </section>
 <div id="mission" hidden></div>
+<div id="boost" role="status" hidden></div>
 <dialog aria-labelledby="heading">
 <h2 id="heading"></h2>
 <div id="rules">
@@ -278,6 +302,7 @@ details[open] summary:after{content:"Hide answer";font-size:16px}
 <div><svg><use href="#chocolate"/></svg>Chocolate <strong>+20</strong></div>
 <div><svg><use href="#candy"/></svg>Candy cane <strong>+25</strong></div>
 <div><svg><use href="#bomb"/></svg>Bomb <strong>Game over</strong></div>
+<p>Catch 3 gifts for a 4-second magnet. Catch 7 to freeze time for 2 seconds and move into place. Repeat every 10 gifts!</p>
 </div>
 <div id="lesson" hidden></div>
 <button id="reward" hidden>Decorate my tree</button>
@@ -331,6 +356,12 @@ details[open] summary:after{content:"Hide answer";font-size:16px}
   <button id="returnMap" class="play">Back to map</button>
  </section>
 </div>
+</dialog>
+<dialog id="lodge" aria-label="Santa’s workshop">
+<h2>Santa’s workshop</h2>
+<nav><button id="outfits">Outfits</button><button id="travel">Passport</button><button id="kind">Kindness</button></nav>
+<div id="shelf"></div>
+<button id="leave">Done</button>
 </dialog>
 <script>'use strict'
 const $ = id => document.getElementById(id)
@@ -391,7 +422,7 @@ function landscape(){
   if(i%11===0){glow(a,b,14,'#a2cfff77');rect(a-.6,b-5,1.2,10,'#fff');rect(a-4,b-.6,8,1.2,'#fff')}
  }
  const u=Math.min(h,w*1.5)/800
- ctx.save();const narrow=w<h*1.26;ctx.translate(w*(narrow?(mode==="home"?.61:.87):.81),h*(narrow?(mode==="home"?.095:.30):.19));ctx.scale(narrow?u*.67:u,narrow?u*.67:u)
+ ctx.save();const narrow=w<h*1.26;ctx.translate(w*(narrow?(mode==="home"?.46:.87):.81),h*(narrow?(mode==="home"?.095:.30):.19));ctx.scale(narrow?u*.67:u,narrow?u*.67:u)
  glow(0,0,118,'#ffdf8970')
  path('M13 -36A39 39 0 1 0 37 17A34 34 0 0 1 13 -36','#fff2bd')
  ctx.restore()
@@ -534,6 +565,15 @@ function finishTrip(){
  $('again').textContent=won?(level===100?'View map':'Next level'):'Try again'
  $('back').textContent=won&&level===100?'Play again':'Adventure map'
  $('lesson').insertAdjacentHTML('afterbegin','<small>'+score+' points</small>')
+ if(won){
+  const unlocked=suits.find(s=>s[1]===level)
+  if(unlocked)$('lesson').insertAdjacentHTML('afterbegin','<small>🎅 '+unlocked[0]+' outfit unlocked!</small><br>')
+  if(level%10===1){
+   const [country,where,fact]=trips[region]
+   $('lesson').insertAdjacentHTML('beforeend','<article><small>'+country+' • '+where+'</small>'+fact+'</article>')
+  }
+  if(level%10===4)$('lesson').insertAdjacentHTML('beforeend','<article><small>OPTIONAL KINDNESS MISSION</small>'+missions[region]+'</article>')
+ }
  if(fresh||won&&level===100){
   $('reward').hidden=false
   $('reward').innerHTML=ornament(level/5-1)+(fresh?'New ornament! Decorate':'Decorate my tree')
@@ -807,6 +847,140 @@ $('share').onclick=async()=>{
  }
 }
 
+let turn=0,firstScore=0,matchSeed,randomState,lastBomb=false,magnet=0,frozen=0
+let duelIndex=0
+const duelTimes=[]
+for(let t=0;t<43.4;t+=.44+(45-t)*.009){
+ duelTimes.push({time:t,duration:3.15-t*.037})
+}
+function roll(){
+ if(!turn)return Math.random()
+ randomState=randomState*16807%2147483647
+ return randomState/2147483647
+}
+function boostStep(dt){
+ const ice=frozen>0
+ $('boost').hidden=!ice&&magnet<=0
+ if(ice){
+  $('boost').textContent='❄ Time frozen • '+Math.ceil(frozen)+'s'
+  frozen=Math.max(0,frozen-dt)
+  steer(dt)
+  return true
+ }
+ if(magnet>0){
+  $('boost').textContent='🧲 Gift magnet • '+Math.ceil(magnet)+'s'
+  magnet=Math.max(0,magnet-dt)
+ }
+ return false
+}
+function turnScreen(title,text,action){
+ mode='handoff'
+ $('boost').hidden=true
+ for(const id of ['rules','result','scoreTools','reward'])$(id).hidden=true
+ modal.classList.remove('finale')
+ $('party')?.remove()
+ $('heading').textContent=title
+ $('lesson').hidden=false
+ $('lesson').textContent=text
+ $('again').textContent=action
+ $('back').textContent='Main menu'
+ modal.showModal()
+}
+function newMatch(){
+ matchSeed=1+Math.floor(Math.random()*2147483645)
+ turn=1
+ turnScreen('Sleigh showdown','Take turns on this device. You each get the same 45-second run. A bomb ends your turn. Highest score wins!','Player 1 • Go')
+}
+$('duel').onclick=newMatch
+function nextTurn(){
+ if(turn===3){modal.close();newMatch()}
+ else start()
+}
+function finishTurn(){
+ if(turn===1){
+  firstScore=score;turn=2
+  turnScreen('Pass the sleigh!', 'Player 1 scored '+firstScore+' points. Pass the device to Player 2.','Player 2 • Go')
+ }else{
+  turn=3
+  turnScreen(score===firstScore?'It’s a tie!':score>firstScore?'Player 2 wins!':'Player 1 wins!',
+   'Player 1 • '+firstScore+' points\nPlayer 2 • '+score+' points','Rematch')
+ }
+ tone(hitBomb?230:660,.4,hitBomb?55:990)
+}
+const suits=[
+ ['Classic',0,'url(#red)','#148775'],['Evergreen',5,'#008660','#d22941'],
+ ['Frost',15,'#0878de','#662ed0'],['Plum',30,'#8947e5','#ff6a37'],
+ ['Midnight',50,'#24294c','#ffbc22'],['Rose',75,'#e92589','#211943'],['Golden Santa',100,'#ffad12','#992545']
+]
+const trips=[
+ ['Mexico','North America','During Las Posadas, children can join neighbourhood processions on nine nights leading up to Christmas.'],
+ ['Iceland','North Atlantic','In the story of the 13 Yule Lads, children put shoes by a window for little gifts.'],
+ ['Philippines','Southeast Asia','Some families hang a glowing star lantern called a parol in their window.'],
+ ['Sweden','Northern Europe','Look closely at a Swedish Christmas tree. You might find a little goat woven from straw.'],
+ ['Japan','East Asia','Some families order fried chicken for Christmas dinner.'],
+ ['United States','North America','In some neighbourhoods, families turn their front gardens into bright holiday light shows.'],
+ ['Ukraine','Eastern Europe','A Christmas story tells of spider webs turning to gold and silver on a tree.'],
+ ['Germany','Central Europe','Families from Germany helped carry the custom of decorating Christmas trees to the United States.'],
+ ['England','Europe','Two people pull the ends of a Christmas cracker. It pops open with a little surprise inside.'],
+ ['Finland','Northern Europe','In Finnish Lapland, you can visit Santa Claus Village near the Arctic Circle.']
+]
+const missions=['Draw a thank-you card for someone who helps you.','Offer to tidy a shared space.','Invite someone to join a game.','Tell someone what you like about their drawing.','Let someone else choose the next game.','Help put away the toys after playing.','Tell a friend one thing they do well.','Ask someone about their day and listen.','Make a bookmark for someone who likes reading.','Share a happy memory with your family.']
+const finished=()=>stars.filter(Boolean).length
+let suit=0,kindness=[]
+try{
+ const n=Number(localStorage.getItem('rush-suit'))
+ if(suits[n]&&suits[n][1]<=finished())suit=n
+ const saved=JSON.parse(localStorage.getItem('rush-kind'))
+ if(Array.isArray(saved))kindness=saved.slice(0,missions.length)
+}catch{}
+function dress(node,id){
+ node.style.setProperty('--suit',suits[id][2])
+ node.style.setProperty('--glove',suits[id][3])
+}
+dress(sled,suit)
+function workshop(tab){
+ const shelf=$('shelf')
+ for(const key of ['outfits','travel','kind'])$(key).setAttribute('aria-pressed',key===tab)
+ shelf.replaceChildren()
+ if(tab==='outfits'){
+  shelf.innerHTML='<p>Finish the level shown to unlock a new look.</p>'
+  suits.forEach(([name,n],i)=>{
+   const b=document.createElement('button')
+   b.disabled=n>finished()
+   b.setAttribute('aria-pressed',i===suit)
+   b.innerHTML='<svg><use href="#santa"/></svg>'+name+'<small>'+(b.disabled?'Level '+n:i===suit?'Wearing':'Wear')+'</small>'
+   dress(b,i)
+   b.onclick=()=>{
+    suit=i;save('suit',i);dress(sled,i);workshop(tab)
+    shelf.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+   }
+   shelf.append(b)
+  })
+ }else if(tab==='travel'){
+  shelf.innerHTML='<p>Christmas around the world • '+Math.ceil(finished()/10)+' / 10 postcards</p>'
+  trips.forEach(([country,where,fact],i)=>{
+   const n=i*10+1
+   const row=document.createElement('article')
+   row.innerHTML=finished()>=n?'<small>'+country+' • '+where+'</small>'+fact:'Finish level '+n+' to visit '+country
+   shelf.append(row)
+  })
+ }else{
+  shelf.innerHTML='<p>Try a kind act when you can. These are just for fun!</p>'
+  missions.forEach((task,i)=>{
+   const row=document.createElement('label')
+   const box=document.createElement('input')
+   box.type='checkbox';box.checked=!!kindness[i]
+   box.onchange=()=>{kindness[i]=box.checked;save('kind',JSON.stringify(kindness));if(box.checked)tone(780)}
+   row.append(box,task);shelf.append(row)
+  })
+ }
+ if(!$('lodge').open)$('lodge').showModal()
+ shelf.scrollTop=0
+}
+for(const key of ['outfits','travel','kind'])$(key).onclick=()=>workshop(key)
+$('shop').onclick=()=>workshop('outfits')
+$('leave').onclick=()=>$('lodge').close()
+
 try{
  record=Number(localStorage.getItem('rush-best'))||0
  sound=localStorage.getItem('rush-sound')!=='off'
@@ -846,11 +1020,13 @@ function resize(){
  items.forEach(render)
 }
 function hud(playing){
+ $('shop').hidden=playing
  $('home').hidden=$('best').hidden=$('help').hidden=playing
  $('score').hidden=$('timer').hidden=$('pause').hidden=!playing
  $('best').lastElementChild.textContent=record
 }
 function home(){
+ turn=0;$('boost').hidden=true
  level=region=0;$('map').hidden=$('mission').hidden=true
  document.querySelector('header').hidden=false;landscape()
  mode='home';modal.close();hud(false);drops.replaceChildren();items=[]
@@ -861,14 +1037,20 @@ function updateScore(){
  if(level)$('mission').textContent='Level '+level+' • '+worlds[region][0]+' • '+score+' pts'
 }
 function start(){
+ lastBomb=false
+ duelIndex=0
+ caught=magnet=frozen=0
+ $('boost').hidden=true
+ if(turn)randomState=matchSeed
  modal.close();hud(true);drops.replaceChildren();items=[]
  hitBomb=false;score=0;remaining=level?20:45;next=0;left=right=false;direction=0
- $('mission').hidden=!level
- $('mission').textContent='Level '+level+' • '+worlds[region][0]
+ $('mission').hidden=!level&&!turn
+ $('mission').textContent=turn?'Player '+turn:''
  x=target=w/2;position();updateScore();$('timer').textContent='0:'+remaining
  mode='playing';tone(520,.3,1040)
 }
 function show(state){
+ if(turn&&state==='end'){finishTurn();return}
  $('scoreTools').hidden=state!=='end'
  $('reward').hidden=true
  modal.classList.remove('finale')
@@ -907,6 +1089,7 @@ $('help').onclick=()=>show('help')
 $('pause').onclick=pause
 $('again').onclick=()=>{
  if(mode==='paused')resume()
+ else if(turn)nextTurn()
  else if(!level)start()
  else if(won&&level===100)openMap(level)
  else begin(won?level+1:level)
@@ -920,7 +1103,7 @@ modal.oncancel=e=>{e.preventDefault();if(mode==='paused')resume();else if(level)
 window.addEventListener('blur',pause)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 window.addEventListener('keydown',e=>{
- if($('treeRoom').open||$('board').open)return
+ if($('treeRoom').open||$('board').open||$('lodge').open)return
  if(mode==='map'&&e.key==='Escape'){home();return}
  if(mode==='home'&&['Enter',' '].includes(e.key)&&document.activeElement===document.body){e.preventDefault();start();return}
  if(mode!=='playing'||e.repeat)return
@@ -938,15 +1121,16 @@ field.onpointerdown=e=>{
 field.onpointermove=e=>{
  if(mode==='playing'&&(e.pointerType==='mouse'||field.hasPointerCapture(e.pointerId)))target=e.clientX
 }
-function spawn(event){
- const bomb=event?event.bomb:remaining<41&&!items.at(-1)?.bomb&&Math.random()<.18
- const kind=bomb?'bomb':(!event&&remaining>44?'gift':['gift','gift','cookie','chocolate','candy'][Math.floor(Math.random()*5)])
- const color=['#ff3156','#03caa7','#b669ff'][Math.floor(Math.random()*3)]
+function spawn(event,clock=remaining){
+ const bomb=event?event.bomb:clock<41&&!lastBomb&&roll()<.18
+ lastBomb=bomb
+ const kind=bomb?'bomb':(!event&&clock>44?'gift':['gift','gift','cookie','chocolate','candy'][Math.floor(roll()*5)])
+ const color=['#ff3156','#03caa7','#b669ff'][Math.floor(roll()*3)]
  const node=document.createElementNS('http://www.w3.org/2000/svg','svg')
  node.setAttribute('class','drop');node.style.color=color
  node.innerHTML='<use href="#'+kind+'"/>'
  drops.append(node)
- items.push({node,bomb,kind,at:event?event.at:(remaining>44?.5:.09+Math.random()*.82),progress:0,duration:event?3.6-1.94*difficulty(level):3.15-(45-remaining)*.037})
+ items.push({node,bomb,kind,at:event?event.at:(clock>44?.5:.09+roll()*.82),progress:0,duration:event?3.6-1.94*difficulty(level):3.15-(45-remaining)*.037})
 }
 function render(item){
  const {node,at,progress}=item
@@ -960,7 +1144,9 @@ function catchItem(item){
   show('end')
   return
  }
- if(level)caught++
+ caught++
+ if(caught%10===3)magnet=4
+ if(caught%10===7)frozen=2
  const points={gift:10,cookie:15,chocolate:20,candy:25}[item.kind]||10
  score=Math.max(0,score+points);updateScore()
  const p=document.createElement('div')
@@ -997,11 +1183,17 @@ function touchesGift(item,previous,oldX){
 }
 function step(dt){
  if(dt<=0)return
+ if(boostStep(dt))return
  remaining-=dt;next-=dt
  $('timer').textContent='0:'+String(Math.max(0,Math.ceil(remaining))).padStart(2,'0')
  if(remaining<=0){show('end');return}
  if(level){
   while(plan.length&&plan[0].time<=20-remaining)spawn(plan.shift())
+ }else if(turn){
+  while(duelIndex<duelTimes.length&&45-remaining>=duelTimes[duelIndex].time){
+   spawn(null,45-duelTimes[duelIndex].time)
+   items.at(-1).duration=duelTimes[duelIndex++].duration
+  }
  }else if(next<=0){
   if(remaining>3.15-(45-remaining)*.037)spawn()
   next=.44+remaining*.009
@@ -1012,6 +1204,10 @@ function step(dt){
   if(hitBomb)return true
   const previous=item.progress
   item.progress+=dt/item.duration
+  if(magnet>0&&!item.bomb&&previous<1&&item.progress>.58){
+   const pull=dt*1.35
+   item.at+=Math.max(-pull,Math.min(pull,x/w-item.at))
+  }
   const caught=item.bomb
    ? previous<1&&item.progress>=1&&Math.abs(item.at*w-x)<sledWidth*.42+size*.04
    : touchesGift(item,previous,oldX)
@@ -1030,6 +1226,7 @@ function frame(t){
 }
 window.addEventListener('resize',resize)
 resize();soundIcon();hud(false);requestAnimationFrame(frame)
+
 
 
 
