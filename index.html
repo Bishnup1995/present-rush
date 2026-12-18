@@ -861,15 +861,17 @@ function roll(){
 }
 function boostStep(dt){
  const ice=frozen>0
- $('boost').hidden=!ice&&magnet<=0
+ const label=ice?'❄ Move now • Frozen '+Math.ceil(frozen)+'s':magnet>0?'🧲 Gift magnet • '+Math.ceil(magnet)+'s':''
+ if($('boost').textContent!==label){
+  $('boost').textContent=label
+  $('boost').hidden=!label
+ }else if(label&&$('boost').hidden)$('boost').hidden=false
  if(ice){
-  $('boost').textContent='❄ Time frozen • '+Math.ceil(frozen)+'s'
   frozen=Math.max(0,frozen-dt)
   steer(dt)
   return true
  }
  if(magnet>0){
-  $('boost').textContent='🧲 Gift magnet • '+Math.ceil(magnet)+'s'
   magnet=Math.max(0,magnet-dt)
  }
  return false
@@ -1005,7 +1007,10 @@ function soundIcon(){
 $('audio').onclick=()=>{
  sound=!sound;save('sound',sound?'on':'off');soundIcon();tone(740)
 }
-function position(){sled.style.left=x+'px'}
+function position(){
+ const left=x+'px'
+ if(sled.style.left!==left)sled.style.left=left
+}
 function resize(){
  const old=w||1
  w=innerWidth;h=innerHeight
@@ -1038,6 +1043,8 @@ function updateScore(){
  if(level)$('mission').textContent='Level '+level+' • '+worlds[region][0]+' • '+score+' pts'
 }
 function start(){
+ last=null
+ resumePointer=null
  lastBomb=false
  duelIndex=0
  caught=magnet=frozen=0
@@ -1085,12 +1092,19 @@ function show(state){
  modal.showModal()
 }
 function pause(){if(mode==='playing')show('paused')}
-function resume(){modal.close();mode='playing'}
+let resumePointer=null
+function resume(event){
+ if(document.hidden)return
+ resumePointer=event?.detail?{x:event.clientX,y:event.clientY}:null
+ modal.close()
+ left=right=false;target=x;direction=0;last=null
+ mode='playing'
+}
 $('start').onclick=start
 $('help').onclick=()=>show('help')
 $('pause').onclick=pause
-$('again').onclick=()=>{
- if(mode==='paused')resume()
+$('again').onclick=e=>{
+ if(mode==='paused')resume(e)
  else if(turn)nextTurn()
  else if(!level)start()
  else if(won&&level===100)openMap(level)
@@ -1118,9 +1132,14 @@ window.addEventListener('keyup',e=>{
  if(e.key==='ArrowRight'||e.key==='d')right=false
 })
 field.onpointerdown=e=>{
+ resumePointer=null
  if(mode==='playing'){field.setPointerCapture(e.pointerId);target=e.clientX}
 }
 field.onpointermove=e=>{
+ if(resumePointer&&e.pointerType==='mouse'){
+  if(Math.hypot(e.clientX-resumePointer.x,e.clientY-resumePointer.y)<4)return
+  resumePointer=null
+ }
  if(mode==='playing'&&(e.pointerType==='mouse'||field.hasPointerCapture(e.pointerId)))target=e.clientX
 }
 function spawn(event,clock=remaining){
@@ -1173,21 +1192,32 @@ function steer(dt){
  position()
 }
 // Check the whole path while the present overlaps the sleigh, even on slow frames.
-function touchesGift(item,previous,oldX){
+function touchesGift(item,previous,oldX,extra=0){
  const dy=(item.progress-previous)*(line+size)
  const y=(previous-1)*(line+size)
- const enter=Math.max(0,(-size*.38-y)/dy)
+ const enter=Math.max(0,(-size*.38-extra*.6-y)/dy)
  const exit=Math.min(1,(sledWidth*.22+size*.32-y)/dy)
  if(enter>exit)return false
  const a=oldX+(x-oldX)*enter,b=oldX+(x-oldX)*exit
- const reach=sledWidth*.46+size*.38
+ const reach=sledWidth*.46+size*.38+extra
  return item.at*w>=Math.min(a,b)-reach&&item.at*w<=Math.max(a,b)+reach
+}
+function collectNearby(item){
+ // Credit the catch immediately. Only the final flourish follows the sleigh.
+ catchItem(item)
+ if(reduced.matches){item.node.remove();return}
+ render(item)
+ const finish='translate('+(x-size/2)+'px,'+(line-size/2)+'px) scale(.25)'
+ const pull=item.node.animate([{transform:item.node.style.transform,opacity:1},
+  {transform:finish,opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'})
+ pull.onfinish=()=>item.node.remove()
 }
 function step(dt){
  if(dt<=0)return
  if(boostStep(dt))return
  remaining-=dt;next-=dt
- $('timer').textContent='0:'+String(Math.max(0,Math.ceil(remaining))).padStart(2,'0')
+ const time='0:'+String(Math.max(0,Math.ceil(remaining))).padStart(2,'0')
+ if($('timer').textContent!==time)$('timer').textContent=time
  if(remaining<=0){show('end');return}
  if(level){
   while(plan.length&&plan[0].time<=20-remaining)spawn(plan.shift())
@@ -1206,25 +1236,31 @@ function step(dt){
   if(hitBomb)return true
   const previous=item.progress
   item.progress+=dt/item.duration
-  if(magnet>0&&!item.bomb&&previous<1&&item.progress>.58){
-   const pull=dt*1.35
-   item.at+=Math.max(-pull,Math.min(pull,x/w-item.at))
-  }
   const caught=item.bomb
    ? previous<1&&item.progress>=1&&Math.abs(item.at*w-x)<sledWidth*.42+size*.04
    : touchesGift(item,previous,oldX)
   if(caught){
    catchItem(item);item.node.remove();return false
   }
+  if(magnet>0&&!item.bomb&&previous<1&&touchesGift(item,previous,oldX,Math.min(sledWidth*.7,w*.14))){
+   collectNearby(item);return false
+  }
   if(item.progress*(line+size)>h+size*2){item.node.remove();return false}
   render(item);return true
  })
 }
-let last=performance.now(),lastSnow=0
+let last=null,lastSnow=0
+function advance(t){
+ if(mode!=='playing'){last=null;return}
+ // Do not spend suspended time or move across the screen in one slow frame.
+ const elapsed=last===null?0:Math.min(1/24,(t-last)/1000)
+ last=t
+ if(elapsed>0)step(elapsed)
+}
 function frame(t){
  if(!reduced.matches&&t-lastSnow>32){snow(t);lastSnow=t}
- if(mode==='playing')step(Math.min(.1,(t-last)/1000))
- last=t;requestAnimationFrame(frame)
+ advance(t)
+ requestAnimationFrame(frame)
 }
 window.addEventListener('resize',resize)
 resize();soundIcon();hud(false);requestAnimationFrame(frame)
